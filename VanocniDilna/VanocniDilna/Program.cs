@@ -6,5 +6,43 @@ class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Veselé Vánoce!");
+        Nacteni();
+        Console.WriteLine(Vypis());
+        PocetDarku();
+    }
+    static List <string> pranicka2 = new List<string>();
+
+    static void Nacteni()
+    {
+        string prani;
+        do
+        {
+            Console.WriteLine("Co Ježíšek nadělí?");
+            prani = Console.ReadLine();
+            if (prani.IsWhiteSpace() == false)
+            {
+                pranicka2.Add(prani);
+            }
+        } 
+        while (!prani.IsWhiteSpace());
+    }
+
+    static string Vypis()
+    {
+        string vypis = "";
+        int poradi = 0;
+        foreach (string s in pranicka2)
+        {
+            poradi++;
+            Console.WriteLine($"{poradi}. {s}");
+        }
+        return vypis;
+    }
+
+    static void PocetDarku()
+    {
+        Console.WriteLine(pranicka2.Count);
+        Console.WriteLine("Enter pro konec .............");
+        Console.ReadLine();
     }
 }
