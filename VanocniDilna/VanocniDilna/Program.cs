@@ -11,6 +11,7 @@ class Program
         PocetDarku();
     }
     static List <Dárek> pranicka = new List<Dárek>();
+    
 
     static void Nacteni()
     {
@@ -44,7 +45,36 @@ class Program
     static void PocetDarku()
     {
         Console.WriteLine($"Dárků je {pranicka.Count}");
+        Console.WriteLine("vyska stromecku?");
+        Stromecek();
         Console.WriteLine("Enter pro konec .............");
         Console.ReadLine();
+    }
+
+    static void Stromecek()
+    {
+        int vyska = Int32.Parse(Console.ReadLine());
+        if (vyska > 1)
+        {
+            for (int i = 0; i < vyska; i++)
+            {
+                for (int j = 0; j < vyska - i - 1; j++)
+                {
+                    Console.Write(" ");
+                }
+            
+                for (int k = 0; k < 2 * i + 1; k++)
+                {
+                    Console.Write("*");
+                }
+
+                Console.WriteLine();
+            }
+        }
+        else
+        {
+            throw new ArgumentException("Spatna vyska");
+        }
+        
     }
 }
