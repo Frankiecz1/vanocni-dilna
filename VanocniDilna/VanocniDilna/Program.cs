@@ -47,7 +47,7 @@ class Program
         Console.WriteLine($"Dárků je {pranicka.Count}");
         Console.WriteLine("vyska stromecku?");
         Stromecek();
-        Console.WriteLine("Enter pro konec .............");
+        Console.WriteLine("Enter pro konec ..............");
         Console.ReadLine();
     }
 
