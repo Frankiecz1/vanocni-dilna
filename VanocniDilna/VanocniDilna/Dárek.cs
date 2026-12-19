@@ -5,11 +5,11 @@ public class Dárek
     private string _nazev;
     private double _cena;
 
-    public double Nazev { get; set; }
+    public string Nazev { get; set; }
 
     public double Cena
     {
-        get;
+        get{return _cena;}
         set
         {
             if (value > 0)
@@ -22,5 +22,13 @@ public class Dárek
             }
         }
     }
+
+    public Dárek(string nazev, double cena)
+    {
+            Nazev = nazev;
+            Cena = cena;
+    }
+    
+    
 
 }

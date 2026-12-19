@@ -10,31 +10,33 @@ class Program
         Console.WriteLine(Vypis());
         PocetDarku();
     }
-    static List <string> pranicka = new List<string>();
+    static List <Dárek> pranicka = new List<Dárek>();
 
     static void Nacteni()
     {
-        string prani;
+        Dárek dárek = null;
         do
         {
             Console.WriteLine("Co Ježíšek nadělí?");
-            prani = Console.ReadLine();
-            if (prani.IsWhiteSpace() == false)
+            string nazev = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(nazev)) break;
+            Console.WriteLine("Kolik to stojí v korunách?");
+            if (double.TryParse(Console.ReadLine(), out var cena) && cena > 0)
             {
-                pranicka.Add(prani);
+                dárek = new Dárek(nazev, cena);
+                pranicka.Add(dárek);
             }
-        } 
-        while (!prani.IsWhiteSpace());
+        } while (string.IsNullOrWhiteSpace(dárek.Nazev) == false && dárek.Cena > 0);
     }
 
     static string Vypis()
     {
         string vypis = "";
         int poradi = 0;
-        foreach (string s in pranicka)
+        foreach (Dárek dárek in pranicka)
         {
             poradi++;
-            Console.WriteLine($"{poradi}. {s}");
+            vypis += $"{poradi}. {dárek.Nazev}  {dárek.Cena} Kč \n";
         }
         return vypis;
     }
