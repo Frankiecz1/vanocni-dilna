@@ -70,6 +70,11 @@ class Program
 
                 Console.WriteLine();
             }
+            for (int j = 0; j < vyska - 1; j++)
+            {
+                Console.Write(" ");
+            }
+            Console.WriteLine("|");
         }
         else
         {
