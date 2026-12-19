@@ -10,7 +10,7 @@ class Program
         Console.WriteLine(Vypis());
         PocetDarku();
     }
-    static List <string> pranicka2 = new List<string>();
+    static List <string> pranicka = new List<string>();
 
     static void Nacteni()
     {
@@ -21,7 +21,7 @@ class Program
             prani = Console.ReadLine();
             if (prani.IsWhiteSpace() == false)
             {
-                pranicka2.Add(prani);
+                pranicka.Add(prani);
             }
         } 
         while (!prani.IsWhiteSpace());
@@ -31,7 +31,7 @@ class Program
     {
         string vypis = "";
         int poradi = 0;
-        foreach (string s in pranicka2)
+        foreach (string s in pranicka)
         {
             poradi++;
             Console.WriteLine($"{poradi}. {s}");
@@ -41,7 +41,7 @@ class Program
 
     static void PocetDarku()
     {
-        Console.WriteLine(pranicka2.Count);
+        Console.WriteLine($"Dárků je {pranicka.Count}");
         Console.WriteLine("Enter pro konec .............");
         Console.ReadLine();
     }
